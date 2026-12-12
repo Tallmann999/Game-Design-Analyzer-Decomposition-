@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>Атлас игровых ресурсов</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f4ed;color:#173330;font:16px/1.5 "Segoe UI",sans-serif;margin:auto;max-width:1300px;padding:2vw}
+h1{font-size:clamp(22px,3vw,42px);line-height:1.15;overflow-wrap:anywhere;margin:.55em 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+header{background:#173330;color:white;padding:2em;border-radius:12px}
+a{color:#17665a;text-underline-offset:3px}
+header b,header a{color:#c1df7d}
+#links a{margin:.75em 1.3em 0 0;display:inline-block}
+button,input,select{padding:.68em .85em;margin:3px;color:inherit;background:white;border:1px solid #aebebb;border-radius:6px;cursor:pointer;font:inherit}
+input{cursor:text;width:min(90%,420px)}
+button.on{color:white;background:#19625b}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{border-color:#19625b}
+td,th{padding:10px;overflow-wrap:anywhere;border-bottom:1px solid #ccd7d3;vertical-align:top;text-align:left}
+th{background:#e2e9dd;font-weight:600}
+td{white-space:pre-wrap}
+th:first-child{width:16%}
+th:last-child{width:17%}
+table{width:100%;min-width:650px;table-layout:fixed;border-collapse:collapse}
+table.terms{min-width:880px}
+table.terms th:nth-child(2){width:23%}
+table.terms th:first-child{width:13%}
+table.terms td:nth-child(2){font:13px/1.55 Consolas,monospace}
+table.terms td:last-child{font-size:13px}
+table.log th:last-child{width:66%}
+tbody tr:nth-child(even){background:#ebece5}
+small{display:block;color:#54685e}
+.scroll{overflow-x:auto;margin-top:12px}
+img{background:#264140;max-width:100%;max-height:85px}
+details{margin:18px 0}
+summary{cursor:pointer}
+nav{margin:1em 0}
+#note{color:#874620}
+#number{white-space:nowrap;margin-left:.5em}
+#help{color:#506359;font-size:.95em}
+</style>
+</head>
+<body>
+<header><b>АРХИВ ИГРЫ　 /　 ЛОКАЛЬНЫЙ РАЗБОР</b><h1></h1><div id="stats"></div><div id="links"></div></header>
+<p>Распределение по разделам основано на названиях и ключах. Числа извлечены из открытых JSON и таблиц без проверки игровой логики. Пустая категория означает, что совпадений по правилам не нашлось. Графика остаётся у правообладателей и приведена для личного исследования.</p>
+<p><a href="Концепт.html">Концепт</a>　 <a href="Механики.html">Каталог механик</a>　 <a href="design.html">Сводка по девяти системам</a></p>
+<details><summary>Паспорт архива и состав Unity</summary><pre></pre></details>
+<div id="note"></div>
+<nav aria-label="Разделы атласа"></nav>
+<select id="section" aria-label="Тематика ключей" hidden></select>
+<input type="search" placeholder="Поиск по выбранному разделу" aria-label="Поиск">
+<button id="prev">Назад</button><button id="next">Дальше</button>
+<span id="number" aria-live="polite"></span>
+<p id="help"></p>
+<div class="scroll"><table></table></div>
+<script>const [s,g]=%%DATA%%,$=x=>document.querySelector(x),el=(x,t)=>{let r=document.createElement(x);r.textContent=t;return r};
+$('h1').textContent=s.file;
+$('pre').textContent=JSON.stringify(s,null,2);
+let stats=['Файлов в индексе '+s.files,'Контейнеров Unity прочитано '+s.read+' из '+s.containers,'Изображений '+s.previews];
+if(s.localizedTerms)stats.push('Ключей в поиске '+s.localizedIndexed+' из '+s.localizedTerms);
+if(s.sprites)stats.push('Спрайтов '+s.sprites);
+stats.push('Пропусков и ошибок '+s.issues);
+$('#stats').textContent=stats.join('   /   ');
+function fileLink(label,path){
+  const a=el('a',label);
+  a.href=path;
+  return a;
+}
+if(s.visual){
+  $('#links').append(fileLink('← Галерея','index.html'));
+  $('#links').append(fileLink('Экран и зоны','Экран и зоны.html'));
+}
+if(s.sprites){
+  $('#links').append(fileLink('Индекс спрайтов · JSON','sprites.json'));
+  $('#links').append(fileLink('Миниатюры · ZIP','sprites.zip'));
+}
+if(s.spriteIssues)$('#links').append(fileLink('Пропуски спрайтов · JSON','sprite_issues.json'));
+$('#note').textContent=s.issues?'Загляните в раздел «Пропуски». Там указаны ограничения распаковки.':s.read||s.parameters||s.previews?'':'Не найдено читаемых объектов Unity или чисел из таблиц. Для иных движков потребуется модуль формата.';
+const section=$('#section');
+if(g['Локализация']){
+  const counts=new Map();
+  for(let row of g['Локализация'])counts.set(row[0],(counts.get(row[0])||0)+1);
+  for(let key of ['',...counts.keys()]){
+    const option=el('option',key?key+' · '+counts.get(key):'Все темы ключей');
+    option.value=key;
+    section.append(option);
+  }
+}
+let name=Object.keys(g).find(x=>g[x].length)||Object.keys(g)[0],p=0;
+function draw(){
+  const terms=name==='Локализация',sprites=name==='Спрайты',issues=name==='Пропуски';
+  section.hidden=!terms;
+  const q=$('input').value.trim().toLowerCase();
+  const a=g[name].filter(x=>(!terms||!section.value||x[0]===section.value)&&(!q||x.join(' ').toLowerCase().includes(q)));
+  const table=$('table');
+  table.replaceChildren();
+  table.className=terms?'terms':issues?'log':'';
+  $('#number').textContent=(a.length?p*50+1:0)+'–'+Math.min(a.length,p*50+50)+' из '+a.length;
+  $('#prev').disabled=p===0;
+  $('#next').disabled=(p+1)*50>=a.length;
+  $('input').placeholder=terms?'Поиск по ключу или переводу':'Поиск по выбранному разделу';
+  $('#help').textContent=terms?'Поиск охватывает ключи и первые два варианта текста в порядке исходного словаря I2. Темы определены по ключу. Наличие строки не доказывает доступность предмета или задания. Ссылка ведёт к выгрузке словаря.':sprites?'Нажмите на миниатюру, чтобы открыть изображение. Спрайты также доступны в галерее.':'';
+  for(let b of $('nav').children)b.className=b.dataset.k===name?'on':'';
+  let heading=issues?['Файл','Подробности']:terms?['Тема','Ключ','Текст 1','Текст 2','Источник']:sprites?['Атлас','Имя спрайта','Размер, пикс.','Вид']:name==='Числа из таблиц'?['Файл','Поле','Имя / ID','Значение']:['Тип','Имя','Путь внутри игры','Файл'];
+  let hr=el('tr','');
+  for(let h of heading)hr.append(el('th',h));
+  table.append(hr);
+  for(let row of a.slice(p*50,(p+1)*50)){
+    let tr=el('tr','');
+    if(issues)row=[row[0],row.slice(1).join(' / ')];
+    (sprites?row.slice(0,4):row).forEach((v,j)=>{
+      const td=el('td',v);
+      if(terms&&j===4){
+        const src=s.localization[v];
+        if(src&&/^text\/[a-zA-Z0-9_-]+\.json$/.test(src[1])){
+          td.replaceChildren(fileLink(src[1],src[1]));
+          td.append(el('small',src[0]));
+        }
+      }else if(j===3&&(sprites||Array.isArray(v))){
+        const [thumb,file]=sprites?row.slice(3,5):v;
+        const path=/^Ресурсы\/[а-яА-ЯёЁ a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+\.png$/;
+        if(path.test(thumb)&&path.test(file)){
+          const l=fileLink('',file),im=el('img','');
+          im.src=thumb;im.loading='lazy';im.alt=row[1];l.append(im);td.replaceChildren(l);
+        }
+      }else if(!terms&&!sprites&&j===3&&/^(preview|text)\/[a-zA-Z0-9_-]+\.(txt|png|json)$/.test(v)){
+        let l=fileLink('Открыть',v);
+        if(v.endsWith('.png')){
+          let im=el('img','');
+          im.loading='lazy';im.src=v;l.replaceChildren(im);
+        }
+        td.replaceChildren(l);
+      }
+      tr.append(td);
+    });
+    table.append(tr);
+  }
+}
+for(let k in g){
+  let b=el('button',k+'  '+g[k].length);b.dataset.k=k;
+  b.onclick=()=>{name=k;p=0;$('input').value='';section.value='';draw()};
+  $('nav').append(b);
+}
+$('input').oninput=section.onchange=()=>{p=0;draw()};
+$('#prev').onclick=()=>{p--;draw()};
+$('#next').onclick=()=>{p++;draw()};
+draw()</script>
+</body></html>

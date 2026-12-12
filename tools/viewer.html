@@ -1,0 +1,194 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; img-src 'self' file: blob: data:; base-uri 'none'; object-src 'none'">
+<title>Атлас игровых ресурсов</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#173534;--sub:#4c6765;--leaf:#bddd82;--line:#cbd9d0;--paper:#f3f4ee;--dark:#102e2e;--gold:#ffcf74}
+body{margin:0;color:var(--ink);font:16px/1.48 'Segoe UI',sans-serif;background:var(--paper)}.wrap{width:min(1480px,93%);margin:auto}header{background:var(--dark);color:white;padding:25px 0 0}.line,nav,.tools,.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.line{justify-content:space-between}.brand,.eyebrow,small,.count,code{font:13px/1.45 Consolas,monospace}.brand,.eyebrow{letter-spacing:.115em;text-transform:uppercase;font-weight:bold}.brand{color:var(--leaf);display:flex;align-items:center;gap:13px}.emblem{width:24px;height:24px;transform:rotate(45deg);border:2px solid currentColor;box-shadow:inset 0 0 0 4px var(--dark),inset 0 0 0 6px currentColor;margin:0 6px}
+a{color:#145c53;text-underline-offset:4px}header a{color:white;font-size:15px;text-decoration:none}a:hover{text-decoration:underline}header a:hover{color:var(--leaf)}h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(23px,3vw,39px);line-height:1.2;letter-spacing:-.02em;margin:19px 0 22px}h2{font-size:clamp(22px,2.4vw,32px);line-height:1.2;margin:.2em 0}h3{font-size:19px}.muted,small,code{color:var(--sub);overflow-wrap:anywhere}.eyebrow{color:#226a5d}nav{gap:6px}nav a{font-weight:600;display:inline-flex;align-items:center;gap:12px;padding:13px 20px;border-radius:10px 10px 0 0;color:#d9ebe4}nav a.on,nav a:hover{background:var(--paper);color:var(--ink);text-decoration:none}.count{background:#ffffff1a;padding:2px 6px;border-radius:5px}nav .on .count,nav a:hover .count{background:#dce7cf}main{padding:26px 0;min-height:64vh}.tools{margin:16px 0}button,input,select,.btn{font:inherit;color:inherit;background:white;border:1px solid #afc4bb;border-radius:8px;min-height:44px;padding:9px 14px;cursor:pointer;text-decoration:none;max-width:100%}input{cursor:text;min-width:0}input[type=search]{flex:1;min-width:min(100%,240px)}select{max-width:min(100%,480px)}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled),.btn:hover{border-color:#306e62;background:#e8f1dc;text-decoration:none}.primary,.active{background:#1b5b51;color:white;border-color:#1b5b51}button.primary:hover:not(:disabled),button.active:hover:not(:disabled){background:#133d37}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d88e37;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));gap:14px}.card{padding:0;text-align:left;overflow:hidden;border:1px solid var(--line);border-radius:11px;display:flex;flex-direction:column;justify-content:flex-start;transition:box-shadow .16s}.card:hover:not(:disabled){background:white;box-shadow:0 5px 16px #18312a15}.stage,.preview{background-color:#1b3839;background-image:linear-gradient(45deg,#ffffff06 25%,transparent 25%,transparent 75%,#ffffff06 75%),linear-gradient(45deg,#ffffff06 25%,transparent 25%,transparent 75%,#ffffff06 75%);background-size:28px 28px;background-position:0 0,14px 14px}.preview{display:grid;place-items:center;width:100%;height:166px;padding:12px}.preview img{width:100%;height:142px;object-fit:contain;min-width:0}.caption{padding:12px 14px;width:100%}.caption strong{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.3}.caption small{display:block;margin-top:6px}.pager{justify-content:center;margin:14px 0}.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,30%);gap:18px;align-items:start}.block,details,.empty{border:1px solid var(--line);border-radius:12px;background:white;padding:18px;min-width:0;overflow-wrap:anywhere}.block p,.empty p,details p{margin:8px 0;color:var(--sub)}.empty{padding:32px}.stage{border-radius:9px;overflow:auto;display:flex;align-items:center;justify-content:center;min-height:160px;padding:12px;margin:12px 0}.picture{position:relative;display:block;max-width:100%;line-height:0}.picture img{width:100%;height:auto}.pin{position:absolute;display:grid;place-items:center;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:2px solid #143536;background:var(--gold);color:#142e2a;font:bold 13px/1 Consolas,monospace;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #fff8}.pin.active,.pin:hover:not(:disabled){background:#c9f49c;outline:3px solid white;z-index:3}.pin.manual{background:#9cdcef}.point{width:100%;display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border:0;border-radius:6px;border-bottom:1px solid #deebe4}.point b{font:700 14px Consolas,monospace;padding:6px;color:#23483f;background:#e0eecb;border-radius:5px}.point span{min-width:0;overflow-wrap:anywhere}.point small{display:block}.point.active small{color:#d8e6e1}.list{overflow:auto;max-height:61vh;margin-top:12px}.fine{font-size:14px}.pill{display:inline-block;background:#e5eedc;color:#235c4c;padding:4px 10px;border-radius:6px;font-size:14px}.key{background:#edf1e8;padding:14px;border-radius:8px;margin-top:14px}.key p{margin-bottom:0}.links{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.strip{display:flex;gap:8px;overflow:auto;margin-top:12px}.strip a{flex:none}.strip img{width:68px;height:68px;object-fit:contain;background:#244544;border-radius:6px}.status{background:#ffefcf;padding:12px 14px;border-radius:8px;margin:12px 0;color:#71471d}
+summary{cursor:pointer;font-weight:600}details{margin-top:20px}dialog{border:none;border-radius:16px;max-width:94vw;width:870px;max-height:92vh;padding:22px;color:inherit}dialog::backdrop{background:#0b2123cc}dialog .stage img{max-width:100%;max-height:58vh;object-fit:contain}.light{background-color:#e3e7e1}footer{padding:18px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}[hidden]{display:none!important}.break{word-break:break-all}
+@media(max-width:900px){.desk{grid-template-columns:1fr}.list{max-height:420px}.grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.tools{gap:8px}.wrap{width:94%}nav a{font-size:14px;padding:10px 9px;gap:6px}.block{padding:12px}.stage{padding:6px}.pin{width:21px;height:21px;font-size:11px}.preview{height:142px}.preview img{height:118px}header{padding-top:17px}.brand{font-size:11px}h1{margin:14px 0}.pager{gap:7px}.pager button{padding:8px}.tools select{width:100%}main{padding-top:17px}}
+@media(max-width:540px){nav{gap:2px}nav a{font-size:13px;padding:10px 7px;border-radius:7px 7px 0 0}.count{display:none}.links{gap:12px}header a{font-size:13px}.grid{gap:9px}.card .caption{padding:10px;font-size:14px}.caption small{font-size:12px}.tools input{width:100%}.picture img{min-height:0}}
+</style></head>
+<body><header><div class="wrap"><div class="line"><div class="brand"><span class="emblem"></span><span id="brand"></span></div><div class="links"><a href="Концепт.html">Концепт</a><a href="Механики.html" id="mechanics">Механики</a><a href="Данные.html">Данные и ключи</a><a href="design.html">Игровые системы</a><a href="Экран и зоны.pdf" id="pdf">Экран и зоны ↓ PDF</a></div></div><h1></h1><nav aria-label="Разделы"></nav></div></header>
+<main class="wrap"><div id="view"></div><details id="diag"><summary></summary><div id="notes"></div><div class="links"><a href="issues.json">Журнал разбора</a><a href="visual.json">Планы и координаты · JSON</a><a href="Ресурсы/images.json">Реестр изображений</a><a href="summary.json">Паспорт архива</a></div></details></main>
+<footer class="wrap line"><span>Локальный разбор для изучения геймдизайна · Права на графику принадлежат её владельцам.</span><code id="digest"></code></footer>
+<dialog id="zoom"><div class="line"><h3 id="ztitle"></h3><button id="close">Закрыть ×</button></div><div class="stage"><img id="large" alt=""></div><div class="line"><span id="zsize"></span><div class="links"><button id="bg">Сменить фон</button><a id="open" target="_blank" rel="noopener">Открыть PNG ↗</a></div></div><p id="zpath" class="muted fine break"></p></dialog>
+<script>
+'use strict';
+const data=%%PAYLOAD%%;
+const $=q=>document.querySelector(q),view=$('#view'),meta=data.meta;
+function make(tag,text,cls=''){let e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function put(parent,tag,text,cls){let e=make(tag,text,cls);parent.append(e);return e}
+function btn(p,t,fn,cls=''){let e=put(p,'button',t,cls);e.onclick=fn;return e}
+function link(p,t,url,cls=''){let a=put(p,'a',t,cls);a.href=url;return a}
+function opt(p,key,title){const o=put(p,'option',title);o.value=key}
+const sz=r=>r.w+' × '+r.h+' px',num=n=>Number(n).toLocaleString('ru-RU'),search=(r,q)=>[r.name,r.path,r.id,r.type,r.atlas,r.group,r.source,r.mode,r.method].join(' ').toLowerCase().includes(q);
+if(meta.mechanics)$('#mechanics').textContent='Механики · '+meta.mechanics;
+const tabs={gallery:'Галерея',ui:'Экран и кнопки',maps:'Планы зон'};
+const totals={gallery:meta.images,ui:meta.screens,maps:meta.plans};
+$('#brand').textContent='Атлас игровых ресурсов  /  '+data.version;$('h1').textContent=data.title;$('#pdf').hidden=!meta.pdf;
+$('#digest').textContent='SHA-256 · '+data.digest.slice(0,16)+'…';
+$('#diag summary').textContent='Как получены данные · замечаний в журнале '+num(data.issues);
+for(let s of ['Названия групп определены по именам и путям файлов. В сборке могут встречаться старые и служебные ресурсы.','При расчёте позиций не выполняются игровые скрипты. Изменение пропорций дисплея и состояния игры может сдвинуть кнопки.',...data.notes])put($('#notes'),'p',s);
+for(let [k,label] of Object.entries(tabs)){let a=link($('nav'),label,(data.book&&k==='gallery'?'index.html':'')+'#'+k);a.dataset.key=k;put(a,'span',num(totals[k]),'count')}
+function zoom(r,path){
+ $('#ztitle').textContent=r.name;$('#zsize').textContent=sz(r)+' · '+(r.mode||r.method||r.type);$('#zpath').textContent=r.path||r.source||'';
+ $('#open').href=path;$('#large').src=path;$('#large').alt=r.name;$('#zoom').showModal()
+}
+$('#close').onclick=()=>$('#zoom').close();$('#bg').onclick=()=>$('#zoom .stage').classList.toggle('light');
+function empty(p,t,d){let b=put(p,'div',undefined,'empty');put(b,'h3',t);put(b,'p',d);return b}
+function title(k,t,hint){let box=put(view,'div');put(box,'div',k,'eyebrow');put(box,'h2',t);put(box,'p',hint,'muted')}
+function gallery(){
+ title('01 / Ресурсы','Галерея','Откройте карточку, чтобы рассмотреть картинку и узнать её путь в игре. Группы определены по именам файлов.');
+ if(!data.images.length){let b=empty(view,'Изображений не найдено','В этом файле нет доступной графики поддерживаемого формата. Проверьте раздел с данными и журнал пропусков.');link(b,'Открыть таблицы и ключи','Данные.html');return}
+ let t=put(view,'div',undefined,'tools'),q=put(t,'input'),group=put(t,'select'),kind=put(t,'select'),page=0,rows=[];
+ q.type='search';q.placeholder='Найти по названию, пути или ID';q.setAttribute('aria-label','Поиск в галерее');group.setAttribute('aria-label','Группа');kind.setAttribute('aria-label','Тип ресурса');
+ opt(group,'','Все группы · '+num(meta.images));for(let [g,n] of Object.entries(meta.groups).sort())opt(group,g,g+' · '+num(n));
+ opt(kind,'','Все типы');for(let k of new Set(data.images.map(r=>r.type)))opt(kind,k,k);
+ btn(t,'Сбросить',()=>{q.value=group.value=kind.value='';filter()});
+ let ops=[],n=48;
+ function bar(top){let row=put(view,'div',undefined,'pager');let prev=btn(row,'← Назад',()=>{page--;draw(!top)}),counter=put(row,'span','', 'muted'),next=btn(row,'Дальше →',()=>{page++;draw(!top)});ops.push({prev,counter,next})}
+ bar(true);const grid=put(view,'div',undefined,'grid');bar(false);
+ function filter(){let query=q.value.trim().toLowerCase();page=0;rows=data.images.filter(r=>(!group.value||group.value===r.group)&&(!kind.value||r.type===kind.value)&&search(r,query));draw(false)}
+ function draw(scroll){
+  grid.replaceChildren();
+  for(let {prev,next,counter} of ops){prev.disabled=page===0;next.disabled=(page+1)*n>=rows.length;counter.textContent=rows.length?(page*n+1)+'–'+Math.min((page+1)*n,rows.length)+' из '+num(rows.length):'Нет совпадений'}
+  for(let r of rows.slice(page*n,page*n+n)){
+   let b=btn(grid,'',()=>zoom(r,'Ресурсы/'+r.file),'card'),p=put(b,'div',undefined,'preview'),im=put(p,'img');im.loading='lazy';im.alt=r.name;im.src='Ресурсы/'+(r.thumb||r.file);b.title=r.path||r.name;
+   let c=put(b,'div',undefined,'caption');put(c,'strong',r.name);put(c,'small',r.group+' · '+r.w+'×'+r.h+(r.previewOnly?' · миниатюра':''))
+  }
+  if(scroll)t.scrollIntoView({block:'start'})
+ }
+ q.oninput=group.onchange=kind.onchange=filter;filter()
+}
+let selected={ui:0,maps:0},temporaryUrl=null;
+function download(r){
+ const quoted=x=>{let s=String(x??'').replace(/[\n\r]/g,' ');if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ let csv=['Номер;Элемент;X от левого края, px;Y от верха, px;X, % ширины;Y, % высоты;Кадр;Функция;Ширина, px;Высота, px;Экран;Источник'];
+ r.controls.forEach((c,i)=>csv.push([i+1,c.name,c.x,c.y,(100*c.x/r.w).toFixed(2).replace('.',','),(100*c.y/r.h).toFixed(2).replace('.',','),r.w+' × '+r.h,c.description,c.w||'',c.h||'',r.name,c.method].map(quoted).join(';')));
+ let u=URL.createObjectURL(new Blob(['\ufeff'+csv.join('\r\n')],{type:'text/csv;charset=utf-8'}));let a=make('a');a.href=u;a.download='Координаты экрана.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+function upload(p){
+ const button=btn(p,'Добавить свой кадр',()=>file.click()),file=put(p,'input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;
+ file.onchange=()=>{
+  const f=file.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>67108864){alert('Нужен PNG, JPG или WebP до 64 МиБ.');return}
+  let img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{
+   if(img.width*img.height>24000000){URL.revokeObjectURL(url);alert('Лимит кадра — 24 мегапикселя.');return}
+   data.ui.unshift({file:url,name:f.name,path:'Локальный файл в памяти браузера',mode:'Мой скриншот',controls:[],w:img.width,h:img.height,scope:'screen',local:true});selected.ui=0;render()
+  };img.onerror=()=>{URL.revokeObjectURL(url);alert('Не удалось открыть кадр.')};img.src=url
+ }
+}
+function desk(k){
+ const ui=k==='ui',items=data[k];
+ if(ui)title('02 / Мобильное устройство','Экран и кнопки','Начало координат в левом верхнем углу. X растёт вправо, Y вниз. Выберите номер на картинке или в списке.');
+ else title('03 / Дизайн уровней','Планы зон сверху','Открывайте планы для сравнения планировки и ориентиров. Метод построения указан у каждой карты.');
+ const actions=put(view,'div',undefined,'tools');
+ if(ui){link(actions,'Все координаты · CSV','Координаты кнопок.csv','btn');upload(actions)}
+ else link(actions,'Реестр планов · JSON','Планы зон/index.json','btn');
+ if(meta.pdf)link(actions,'Смотреть документ · PDF','Экран и зоны.pdf','btn');
+ if(!items.length){
+  if(ui)empty(view,'Готового экрана в архиве нет','Добавьте кадр с телефона. Нажмите «Разметить», выберите центр кнопки и сохраните CSV. При следующем разборе можно перетащить этот CSV вместе с кадром и архивом на командный файл.');
+  else empty(view,'Планы зон не найдены',(meta.levelStats.reason||'Не найдено пригодной геометрии, сеток Tiled или изображений карт.')+' Для восстановления уровня нужны координаты объектов, доступная сцена, сетка или готовая карта.');
+  return
+ }
+ const chooser=put(view,'div',undefined,'tools'),q=put(chooser,'input'),sel=put(chooser,'select'),filter=put(chooser,'select');
+ q.type='search';q.placeholder=ui?'Поиск по экрану или кнопке':'Поиск по зоне или пути';q.setAttribute('aria-label',q.placeholder);
+ sel.setAttribute('aria-label',ui?'Выбор экрана':'Выбор плана');filter.setAttribute('aria-label','Отбор');
+ opt(filter,'','Все · '+items.length);
+ if(ui){opt(filter,'screen','Экраны');opt(filter,'panel','Панели');opt(filter,'points','С координатами')}
+ else for(let method of new Set(items.map(x=>x.method)))opt(filter,method,method);
+ const prev=btn(chooser,'←',()=>change(-1)),next=btn(chooser,'→',()=>change(1));prev.title='Предыдущий';next.title='Следующий';
+ const area=put(view,'div');
+ function change(d){sel.selectedIndex+=d;draw()}
+ function refresh(){
+  sel.replaceChildren();let query=q.value.trim().toLowerCase(),f=filter.value;
+  items.forEach((item,i)=>{
+   if(f&&!(ui?(f==='points'?item.controls.length:item.scope===f):item.method===f))return;
+   if(!search(item,query)&&!(ui&&item.controls.some(x=>x.name.toLowerCase().includes(query))))return;
+   opt(sel,i,(i+1)+' · '+item.name+(ui?'  ('+item.controls.length+')':''))
+  });
+  sel.value=String(selected[k]);if(sel.selectedIndex<0)sel.selectedIndex=0;
+  draw()
+ }
+ function draw(){
+  prev.disabled=sel.selectedIndex<=0;next.disabled=sel.selectedIndex>=sel.options.length-1;area.replaceChildren();
+  if(!sel.options.length){empty(area,'Нет совпадений','Уточните запрос или очистите фильтр.');return}
+  let idx=selected[k]=Number(sel.value),r=items[idx];area.className='desk';
+  const main=put(area,'div',undefined,'block'),side=put(area,'aside',undefined,'block');
+  let head=put(main,'div',undefined,'line');put(head,'h3',r.name);put(head,'span',ui?r.mode:r.method,'pill');
+  const stage=put(main,'div',undefined,'stage'),picture=put(stage,'div',undefined,'picture'),image=put(picture,'img');
+  picture.style.width='min(100%,'+(Math.min(1040,Math.max(300,r.w/r.h*680)))+'px)';image.src=r.file;image.alt=r.name;
+  const links=put(main,'div',undefined,'links');link(links,'Открыть изображение ↗',r.file).target='_blank';
+  put(links,'code',sz(r));
+  if(r.marked)link(links,'PNG с номерами',r.marked).target='_blank';
+  put(main,'p',r.path||r.source||'','fine break');
+  if(ui)controls(r,main,side,picture,links);
+  else{
+   image.style.cursor='zoom-in';image.onclick=()=>zoom(r,r.file);
+   put(side,'div','План '+(idx+1)+' из '+items.length,'eyebrow');put(side,'h3','Как читать карту');put(side,'p',r.note);
+   if(r.span&&r.span[0]&&r.span[1]){
+    let [a,b]=r.span,ratio=Math.max(a,b)/Math.min(a,b);
+    let box=put(side,'div',undefined,'key');put(box,'strong','Пропорции проекции');
+    put(box,'p','Длинная сторона в '+ratio.toLocaleString('ru-RU',{maximumFractionDigits:2})+' раза больше короткой. '+(ratio>=1.8?'Сравните, как меняются ориентиры вдоль длинной оси.':'Сравните, насколько различимы центр и края при входе с разных сторон.'));
+   }
+   put(side,'h3','Проверить при прохождении');put(side,'p','Где игрок впервые видит цель? Найдите два ориентира на пути к ней. Отметьте развилки и проверьте, где можно вернуться другим путём.');
+   put(side,'p','Вид сверху может совмещать этажи. Для вывода о доступности прохода проверьте его в игре.','fine');
+   let list=put(side,'div',undefined,'list');for(const o of sel.options){let i=Number(o.value);btn(list,items[i].name,()=>{sel.value=o.value;draw()},'point'+(idx===i?' active':''))}
+  }
+ }
+ q.oninput=filter.onchange=refresh;sel.onchange=draw;refresh()
+}
+function controls(r,main,side,picture,links){
+ let marking=false,visible=true;
+ const tools=put(main,'div',undefined,'tools');
+ const toggle=btn(tools,'Скрыть номера',()=>{visible=!visible;show()});
+ const edit=btn(tools,'Разметить',()=>{marking=!marking;visible=true;show()},'primary');
+ const undo=btn(tools,'Убрать последнюю',()=>{if(r.controls.at(-1)?.manual)r.controls.pop();show()});
+ const save=btn(tools,'Скачать CSV экрана',()=>download(r));
+ const msg=put(main,'p','Нажимайте на центры кнопок. Сохраните CSV до закрытия страницы. Правки временные, PDF и исходная таблица остаются прежними.','status fine');
+ let warning= r.scope==='panel'?'Локальная панель. Проценты и пиксели отсчитываются внутри неё.':r.mode.includes('Unity')?'Расчётное расположение на экране. Игровая логика и настройки телефона могут сдвигать элементы.':r.mode.includes('Возможный')?'Назначение предположено по имени файла. Проверьте изображение.':'Точки привязаны к размеру этого изображения.';
+ put(main,'p',warning,'fine');
+ if(r.parts?.length&&data.images.length){
+  let ids=new Set(r.parts),parts=data.images.filter(x=>ids.has(x.id)).slice(0,40);
+  if(parts.length){put(main,'strong','Графика этого макета');let strip=put(main,'div',undefined,'strip');for(let x of parts){let a=link(strip,'','Ресурсы/'+x.file);a.target='_blank';let im=put(a,'img');im.title=im.alt=x.name;im.src='Ресурсы/'+(x.thumb||x.file);im.loading='lazy'}}
+ }
+ const scope=r.scope==='panel'?'Панель':'Экран';
+ picture.onclick=e=>{
+  if(!marking||e.target.tagName==='BUTTON')return;
+  let rect=picture.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)*r.w/rect.width),y=Math.floor((e.clientY-rect.top)*r.h/rect.height);
+  if(x<0||y<0||x>=r.w||y>=r.h)return;
+  let name=prompt('Как называется элемент?','Кнопка '+(r.controls.length+1));if(!name?.trim())return;
+  r.controls.push({x,y,name:name.trim().slice(0,160),method:'Ручная разметка',manual:true});show();pick(r.controls.length-1,true)
+ };
+ let pins=[],rows=[];
+ function pick(i,scroll){
+  pins.forEach((p,j)=>p.classList.toggle('active',i===j));rows.forEach((p,j)=>p.classList.toggle('active',i===j));
+  if(scroll)rows[i].scrollIntoView({block:'nearest'})
+ }
+ function show(){
+  pins.forEach(p=>p.remove());side.replaceChildren();pins=[];rows=[];
+  picture.style.cursor=marking?'crosshair':'default';edit.textContent=marking?'Завершить разметку':'Разметить';
+  msg.hidden=!(marking||r.controls.some(c=>c.manual)||r.local);toggle.textContent=visible?'Скрыть номера':'Показать номера';toggle.disabled=save.disabled=!r.controls.length;undo.hidden=!r.controls.at(-1)?.manual;
+  put(side,'div',scope+'  /  '+sz(r),'eyebrow');put(side,'h3','Центры элементов · '+r.controls.length);
+  if(!r.controls.length)put(side,'p','Координаты не определены. Для ручной привязки нажмите «Разметить».');
+  let list=put(side,'div',undefined,'list');
+  r.controls.forEach((c,i)=>{
+   let x=c.x*100/r.w,y=c.y*100/r.h,pin=btn(picture,i+1,()=>pick(i,true),'pin'+(c.manual?' manual':''));pins.push(pin);
+   pin.style.left=x+'%';pin.style.top=y+'%';pin.title=c.name;pin.hidden=!visible;
+   let line=btn(list,'',()=>{if(!visible){visible=true;show()}pick(i,false)},'point');rows.push(line);put(line,'b',String(i+1).padStart(2,'0'));let txt=put(line,'span',c.name);put(txt,'small','X '+c.x+' · Y '+c.y+' px');put(txt,'small',x.toFixed(1)+'% × '+y.toFixed(1)+'%');put(txt,'small',c.method);
+   if(c.description)put(txt,'small',c.description)
+  })
+ }
+ show()
+}
+function render(){
+ let k=location.hash.slice(1);if(!Object.hasOwn(tabs,k))k=data.book?(data.ui.length||!data.maps.length?'ui':'maps'):'gallery';
+ if(k==='gallery'&&data.book){location.replace('index.html#gallery');return}
+ document.title=tabs[k]+' — '+data.title;
+ for(let a of $('nav').children){let on=a.dataset.key===k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ view.replaceChildren();if(k==='gallery')gallery();else desk(k)
+}
+window.onhashchange=render;render();
+</script></body></html>

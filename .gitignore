@@ -1,0 +1,41 @@
+# The local runtime and development tools
+/.runtime/
+/tools/deps/
+/tools/references/
+/tmp/
+**/__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+
+# Input games and generated reports stay private
+*.apk
+*.aab
+*.xapk
+*.apks
+*.ipa
+*.obb
+*.assets
+*.bundle
+*.unity3d
+*.assetbundle
+*.zip
+*.7z
+*.rar
+*.whl
+*.exe
+*.dll
+*.pyd
+Разборы/
+Ресурсы/
+Планы зон/
+Экраны с номерами/
+raw/
+preview/
+*.pem
+*.pfx
+*.key
