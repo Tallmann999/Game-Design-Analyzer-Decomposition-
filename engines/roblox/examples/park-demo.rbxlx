@@ -1,0 +1,40 @@
+<roblox version="4">
+  <!-- Синтетическая сцена для проверки генератора. -->
+  <Item class="Workspace" referent="RBX_WORK">
+    <Properties><string name="Name">Workspace</string><bool name="StreamingEnabled">true</bool><int name="StreamingMinRadius">64</int></Properties>
+    <Item class="Model" referent="RBX_HUB">
+      <Properties><string name="Name">HarborHub</string></Properties>
+      <Item class="Part" referent="RBX_GROUND">
+        <Properties><string name="Name">Pier</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+          <Vector3 name="size"><X>56</X><Y>2</Y><Z>36</Z></Vector3>
+          <CoordinateFrame name="CFrame"><X>0</X><Y>1</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+        </Properties>
+      </Item>
+      <Item class="SpawnLocation" referent="RBX_SPAWN">
+        <Properties><string name="Name">HarborSpawn</string><bool name="Enabled">true</bool><bool name="Anchored">true</bool>
+          <Vector3 name="size"><X>6</X><Y>1</Y><Z>6</Z></Vector3>
+          <CoordinateFrame name="CFrame"><X>4</X><Y>2.5</Y><Z>12</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="RBX_KIOSK">
+        <Properties><string name="Name">TradeKiosk</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool></Properties>
+        <Item class="ProximityPrompt" referent="RBX_PROMPT">
+          <Properties><string name="Name">Trade</string><string name="ActionText">Открыть киоск</string><bool name="Enabled">true</bool><float name="MaxActivationDistance">10</float><float name="HoldDuration">0</float></Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Model" referent="RBX_TOWER">
+      <Properties><string name="Name">Lighthouse</string></Properties>
+      <Item class="Part" referent="RBX_SHAFT">
+        <Properties><string name="Name">TowerWall</string><bool name="Anchored">true</bool><bool name="CanCollide">true</bool>
+          <Vector3 name="size"><X>8</X><Y>24</Y><Z>8</Z></Vector3>
+          <CoordinateFrame name="CFrame"><X>44</X><Y>12</Y><Z>-32</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Lighting" referent="RBX_LIGHT"><Properties><string name="Name">Lighting</string><float name="Brightness">2</float><float name="ClockTime">16</float></Properties></Item>
+  <Item class="ReplicatedStorage" referent="RBX_REP"><Properties><string name="Name">ReplicatedStorage</string></Properties>
+    <Item class="Folder" referent="RBX_RES"><Properties><string name="Name">HarborResources</string></Properties></Item>
+  </Item>
+</roblox>

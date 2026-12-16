@@ -1,0 +1,4 @@
+Lune 0.11.1 for Windows x86-64, unmodified upstream release, MPL-2.0.
+Release: https://github.com/lune-org/lune/releases/tag/v0.11.1
+Corresponding Source: https://github.com/lune-org/lune/archive/refs/tags/v0.11.1.tar.gz
+Original release ZIP SHA-256: 83f1dc29d9e35c494907521f2ca6561f6c204fdf6f1b06525d2e9fdd1e6b4301

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "place_id": "123456789012345",
+  "universe_id": "123456789",
+  "captured_at": "2026-01-01T10:00:00Z",
+  "game": {
+    "name": "Экспедиция к маяку — учебный пример",
+    "creator": {
+      "name": "Вымышленная студия"
+    },
+    "maxPlayers": 8
+  },
+  "offers": [
+    {
+      "type": "Game Pass",
+      "id": "600000001",
+      "product_id": "700000001",
+      "name": "Лодка экспедиции",
+      "price": 99,
+      "for_sale": true,
+      "description": "Учебный пример разблокировки лодки."
+    },
+    {
+      "type": "Developer Product",
+      "id": "600000002",
+      "product_id": "700000002",
+      "name": "50 жетонов",
+      "price": 29,
+      "for_sale": true,
+      "description": "Учебный пример пакета жетонов."
+    }
+  ],
+  "gaps": [
+    "Синтетический каталог. Записи служат проверкой форматов."
+  ],
+  "sources": {}
+}

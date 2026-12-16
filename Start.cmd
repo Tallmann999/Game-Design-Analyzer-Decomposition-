@@ -1,16 +1,31 @@
 @echo off
-setlocal EnableExtensions DisableDelayedExpansion
-set "GDA_ROOT=%~dp0"
-set "GDA_PY=%~dp0.runtime\py312"
-if not exist "%GDA_PY%\ready-v1" goto setup
-if exist "%GDA_PY%\python.exe" goto run
+setlocal
+set "PYTHONUTF8=1"
+set "PYTHONDONTWRITEBYTECODE=1"
+set "GDS_PY=%~dp0.venv\Scripts\python.exe"
+if exist "%GDS_PY%" goto setup
+where py >nul 2>nul
+if errorlevel 1 goto python
+py -3 -m venv "%~dp0.venv"
+if not errorlevel 1 goto setup
+:python
+python -m venv "%~dp0.venv"
+if errorlevel 1 goto missing
 :setup
-call "%~dp0tools\setup.cmd"
+"%GDS_PY%" -c "import sys;sys.exit(0 if sys.version_info>=(3,11) else 1)"
+if errorlevel 1 goto missing
+fc /b "%~dp0requirements.txt" "%~dp0.venv\installed.txt" >nul 2>nul
+if not errorlevel 1 goto run
+"%GDS_PY%" -m pip install --only-binary=:all: -r "%~dp0requirements.txt"
 if errorlevel 1 goto failed
+copy /y "%~dp0requirements.txt" "%~dp0.venv\installed.txt" >nul
 :run
-"%GDA_PY%\python.exe" -I -B -X utf8 "%~dp0tools\launch.py" %*
-exit /b %errorlevel%
+"%GDS_PY%" -B -X utf8 "%~dp0launcher.py" %*
+if errorlevel 1 goto failed
+exit /b 0
+:missing
+echo Please install 64-bit Python 3.11 to 3.14 with pip and tkinter.
 :failed
-echo Setup failed. Check your internet connection and write access, then try again.
-if "%~1"=="" pause
+echo See the message above and README.md
+pause
 exit /b 1

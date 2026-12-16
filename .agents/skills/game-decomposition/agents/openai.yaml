@@ -1,0 +1,4 @@
+interface:
+  display_name: "Декомпозиция игры"
+  short_description: "Из видео, Roblox и APK в четыре HTML-каталога"
+  default_prompt: "Используй $game-decomposition, чтобы разобрать игру или запись и собрать четыре HTML-раздела."

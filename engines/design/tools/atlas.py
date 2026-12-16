@@ -90,7 +90,7 @@ def i2(b):
   for j in range(alt):string()
   result.append([key,*words[:2]])
  return {'languages':langs,'terms':result,'bytes':pos}
-def signals(data,label,dest):
+def signals(data,label,dest,design=None):
  # Only store short numeric measurements from discoverable design tables.
  if len(data)>16*MB or len(dest)>=80000:return
  import csv
@@ -102,6 +102,9 @@ def signals(data,label,dest):
     if len(dest)>=80000:return
     q=path+'/'+k[:100]
     if re.search('password|secret|token|keychain|credential|api.?key',q,re.I):continue
+    if design is not None and len(design)<50000 and isinstance(v,(str,int,float,bool)) and len(str(v))<=160:
+     if re.search(r'event|trigger|phase|state|action|reward|recipe|item|currency|tool|quest|condition|require|capacity|duration|регион|условие|награда|событие|состояние|предмет|рецепт|вместимость',q,re.I) and not re.search(r'account|cookie|owner|playerid|userid|identifier|email|https?://|session|signature|analytics|installid|device',q+' '+label+' '+str(v),re.I):
+      design.append([label,q,hint,str(v)])
     if isinstance(v,(list,dict)):walk(v,q,depth+1)
     elif re.search('level|xp|exp$|chance|weight|delay|cooldown|cost|price|damage|dps|health|durability|spawn|rarity|amount|count|timer|stack|unlock|time|speed|quantity|drop|урон|уровень|опыт|шанс|цена',k,re.I) and re.fullmatch(r'-?\d{1,12}(\.\d+)?%?',str(v)):dest.append([tag(q+' '+label),label,q,hint,v])
   elif isinstance(obj,list):
@@ -115,7 +118,7 @@ def signals(data,label,dest):
     if j>80000:break
     walk({k:v for k,v in x.items() if k},'/'+str(j),0)
  except (UnicodeError,ValueError,RecursionError,csv.Error) as ex:return type(ex).__name__
-def scan(source,out,preview=True,settings=None,digest=None):
+def scan(source,out,preview=True,settings=None,digest=None,media_hook=None,unity_hook=None,design=None):
  if source.is_dir() and out.resolve().is_relative_to(source.resolve()):
   raise ValueError('Укажите папку результата за пределами исходного проекта.')
  settings=settings or {}
@@ -155,6 +158,10 @@ def scan(source,out,preview=True,settings=None,digest=None):
   if name.endswith('AndroidManifest.xml') and sz<4*MB:
    summary.setdefault('versionMarkers',re.findall(r'\b\d{1,3}\.\d{1,3}\.\d{1,4}\b',full().decode('utf-16le',errors='ignore'))[:10]);return
   if name.endswith('assets/build_info.txt') and sz<512:summary['build']=full().decode(errors='replace').strip()
+  if media_hook and suffix in ('.glb','.obj','.gltf','.stl','.fbx','.dae','.blend','.mp3','.m4a','.opus','.flac','.wav','.oga','.ogg','.aac'):
+   if sz<=256*MB:media_hook(name,full())
+   else:log.append([name,'Лимит медиа 256 МиБ'])
+   return
   magic=head.startswith((b'UnityFS\0',b'UnityWeb\0',b'UnityRaw\0'))
   version=re.match(rb'(\d{1,4}\.\d+\.\d+[abfpc]\d+)\0',head[48:]) or re.match(rb'(\d{1,4}\.\d+\.\d+[abfpc]\d+)\0',head[20:])
   if version:summary.setdefault('engine',version[1].decode())
@@ -164,7 +171,7 @@ def scan(source,out,preview=True,settings=None,digest=None):
   if magic or version or suffix in ('.assets','.bundle','.unity3d','.assetbundle'):
    store_asset(name,full(),magic);return
   if suffix in ('.json','.csv','.tsv','.txt','.xml','.yaml','.yml','.bytes','.po','.properties','.ini','.toml','.cfg','.fnt','.atlas','.tres','.tmx','.tmj') and sz<32*MB and not re.search(r'^META-INF/|google-services|agconnect|appsflyer',name,re.I):
-   b=full();err=signals(b,name,nums)
+   b=full();err=signals(b,name,nums,design)
    if err and suffix in ('.json','.csv','.tsv'):log.append([name,'Ошибка чтения таблицы',err])
    (out/'text'/f'file_{count:06}.txt').write_bytes(b);files[-1].append(f'text/file_{count:06}.txt')
   elif suffix in ('.pak','.ucas','.utoc','.pck','.obb','.rpa','.zip','.apk','.exe','.unitypackage'):log.append([name,'Контейнер не распознан'])
@@ -219,6 +226,7 @@ def scan(source,out,preview=True,settings=None,digest=None):
     env=UnityPy.load((out/'raw'/fn).read_bytes(),path=str(out/'empty'))
     env.find_file=lambda *args,**kwargs: None
     objects=env.objects
+    if unity_hook:unity_hook(name,objects)
     if not objects:log.append([name,'Пустой или нераспознанный контейнер']);continue
     ok+=1
     mapping={v.path_id:k for asset in env.assets for k,v in asset.container.items() if not v.file_id}
@@ -235,7 +243,7 @@ def scan(source,out,preview=True,settings=None,digest=None):
       if kind=='TextAsset':
        dat=o.get_raw_data();off=(4+struct.unpack_from('<I',dat)[0]+3)&~3;size=struct.unpack_from('<I',dat,off)[0];dat=dat[off+4:off+4+size]
        if len(dat)!=size:raise ValueError('TextAsset size')
-       signals(dat,path or title,nums)
+       signals(dat,path or title,nums,design)
        link='text/'+uid+'.txt';(out/link).write_bytes(dat)
       elif kind=='MonoBehaviour' and title=='I2Languages':
        obj=i2(o.get_raw_data());link='text/'+uid+'.json';emit(out/link,obj);locs.append([name,link,len(obj['terms']),obj['languages']])

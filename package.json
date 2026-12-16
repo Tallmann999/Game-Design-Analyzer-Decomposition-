@@ -1,0 +1,7 @@
+{
+  "name": "game-decomposition-studio",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {"build": "esbuild web/viewer.mjs --bundle --platform=browser --minify --outfile=web/viewer.js"},
+  "devDependencies": {"three": "0.185.0", "esbuild": "0.25.12"}
+}
