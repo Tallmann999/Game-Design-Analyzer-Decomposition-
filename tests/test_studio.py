@@ -39,6 +39,14 @@ class Integration(unittest.TestCase):
                 for k in ('preview','file'):
                     if a.get(k):self.assertTrue(inside(out,a[k]).is_file())
         data=load(out/'data/story.json')
+        self.assertEqual(list(data['reader']),['concept','core','meta','topics'])
+        self.assertEqual(len(data['reader']['concept']['chapters']),10)
+        for file in ('reader.css','reader.js'):
+            self.assertTrue((out/'web'/file).is_file())
+            self.assertIn('web/'+file,(out/'index.html').read_text(encoding='utf8'))
+        for key in ('concept','core','meta'):
+            for pic in data['reader'][key]['images']:
+                self.assertTrue(inside(out,pic['file']).is_file())
         for s in data['links']+data['frames']:
             self.assertTrue(inside(out,s['file']).is_file())
         return data
@@ -62,6 +70,11 @@ class Integration(unittest.TestCase):
         self.assertIn('маяк',s['frames'][1]['voice'])
         self.assertTrue(s['frames'][1]['areas'])
         self.assertEqual(s['counts'][3],2)
+        reader=s['reader']
+        self.assertEqual([x['frame'] for x in reader['concept']['images']],['F000000000','F000002000'])
+        self.assertEqual(reader['core']['steps'][1]['title'],'Готовность')
+        self.assertIn('Перенос масла',reader['meta']['summary'])
+        self.assertEqual(reader['topics'][0]['title'],'Запас масла')
         assets=load(out/'data/catalog.json')['assets']
         self.assertTrue({'Иконки','3D','Эффекты','UI и UX'}<={a['kind']for a in assets})
         self.assertTrue(any(x.get('preview') for x in assets))
@@ -74,6 +87,11 @@ class Integration(unittest.TestCase):
         out=self.build('archive',self.base/'test.apk','--legacy')
         s=self.verify(out)
         self.assertEqual(s['counts'][0],0)
+        self.assertTrue(s['reader']['concept']['images'])
+        template=load(out/'review.json')
+        self.assertEqual(len(template['concept']['chapters']),10)
+        self.assertIn('steps',template['core'])
+        self.assertIn('steps',template['meta'])
         self.assertTrue(any(t['title']=='Предметы, события и состояния'for t in load(out/'data/tables.json')))
         self.assertTrue(any(r.get('Значение')==3 for t in load(out/'data/tables.json')for r in load(out/t['json'])))
         reuse=self.build('reuse',out/'original/game')
@@ -106,6 +124,8 @@ class Integration(unittest.TestCase):
         e=ROBLOX/'examples'
         out=self.build('place',e/'park-demo.rbxlx','--evidence',e/'park-demo.audit.json','--public-data',e/'park-demo.public.json')
         s=self.verify(out)
+        self.assertEqual(s['reader']['concept']['passport'][1],['Жанр','Симулятор экспедиций'])
+        self.assertTrue(s['reader']['core']['steps'])
         self.assertTrue(any(t['title']=='Основной цикл'for t in s['story']))
         self.assertGreater(s['counts'][1],4)
         self.assertTrue(list((out/'audit').glob('*.xlsx')))

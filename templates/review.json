@@ -1,4 +1,39 @@
 {
+  "concept": {
+    "lead": "",
+    "summary": "",
+    "passport": {
+      "platform": "",
+      "genre": "",
+      "audience": "",
+      "licenses": ""
+    },
+    "images": [],
+    "chapters": {
+      "overview": [],
+      "visual": [],
+      "innovation": [],
+      "features": [],
+      "dynamics": [],
+      "controls": [],
+      "structure": [],
+      "network": [],
+      "team": [],
+      "marketing": []
+    }
+  },
+  "core": {
+    "lead": "",
+    "summary": "",
+    "images": [],
+    "steps": []
+  },
+  "meta": {
+    "lead": "",
+    "summary": "",
+    "images": [],
+    "steps": []
+  },
   "story": [],
   "frames": {},
   "tables": {

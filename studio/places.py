@@ -160,7 +160,13 @@ def collect(pr,args):
     for f in sorted(out.rglob('*')):
         if f.suffix=='.csv':pr.table(f.stem,'Roblox Game Audit v2',rows(f))
         elif f.suffix in ('.xlsx','.docx','.md') or f.name=='report.json':pr.link(f.name,f)
-    concept=result['game'].get('concept_document',{})
+    concept=result['game'].get('concept_document') or {}
+    metadata=concept.get('metadata') or {}
+    for key in ('platform','genre','audience','licenses'):
+        field=metadata.get(key)
+        value=field.get('text') if isinstance(field,dict) else field
+        if isinstance(value,str) and value.strip():
+            pr.data.setdefault('passport',{})[key]=value.strip()
     for k,title in [('high_concept','Концепт'),('loop','Основной цикл'),('meta_game','Метаигра'),
                     ('why_interesting','Мотивация'),('pillars','Принципы'),('mechanics','Механики'),
                     ('progression','Прогрессия'),('economy','Экономика'),('monetization','Монетизация')]:

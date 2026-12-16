@@ -1,0 +1,87 @@
+body[data-page=index]{background:#f3f5f0;color:#142f34}
+body[data-page=index] .intro{padding:24px 0 17px}
+body[data-page=index] .intro h1{font-size:clamp(29px,3vw,42px)}
+.reader{min-width:0}
+.reader [hidden]{display:none!important}
+.readNav{position:relative;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:6px;border:1px solid #d5ded8;border-radius:12px;background:white;margin:0 0 18px;scrollbar-width:thin}
+.readNav a{padding:9px 11px;font-size:14px;line-height:20px;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:7px;color:#294244;text-decoration:none;border-radius:7px;font-weight:600}
+.readNav a:hover{background:#edf4ee;color:#00584f}
+.readNav a[aria-current]{background:#075c54;color:white}
+.readNav small{color:#607773;font-size:11px;font-weight:500;line-height:1;font-family:Consolas,monospace}
+.readNav a[aria-current] small{color:#c8f385}
+.readNav a:nth-child(4){margin-left:7px;box-shadow:-10px 0 0 -9px #b8c9c6}
+.readNav a:last-child[href="#timeline"]{margin-left:auto}
+.readPage{background:white;border:1px solid #d7dfd9;border-radius:18px;min-width:0;box-shadow:0 3px 12px #163f3003}
+.readCover,.readBody{display:grid;min-width:0;gap:clamp(24px,3vw,54px);padding:clamp(24px,2.4vw,40px)}
+.readCover{grid-template-columns: minmax(0,1.02fr) minmax(0,1fr);align-items:center;border-bottom:1px solid #dce5df}
+.readText{min-width:0}
+.readLabel,.contents h3,.nextPage small{font:700 12px/1.35 Consolas,'Segoe UI',sans-serif;letter-spacing:.105em;text-transform:uppercase;color:#006a61}
+.readCover .readLabel{display:flex;align-items:center;gap:10px}
+.readCover .readLabel:before{content:'';display:block;width:25px;border-top:3px solid #4f9a76}
+.readCover h2{font-size:clamp(29px,2.5vw,39px);line-height:1.13;letter-spacing:-.036em;margin:10px 0 14px;text-wrap:balance;color:#112f36}
+.pitch{font-size:clamp(16px,1.18vw,18px);line-height:1.56;margin-bottom:19px;color:#314d50}
+.reader .readFig{margin:0;display:block;min-width:0}
+.readShot{display:block;position:relative;overflow:hidden;border-radius:12px;background:#133338}
+.readShot img{display:block;width:100%;height:auto;object-fit:contain;max-height:62vh}
+.stamp{flex:none;text-decoration:none;background:#e8f4ec;color:#005647;padding:3px 7px;border-radius:5px;font:600 13px Consolas,monospace}
+.readFig:hover .stamp{background:#075c54;color:white}
+.readFig figcaption{display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere;font-size:14px;line-height:1.48;color:#546d6b;margin:10px 0 0}
+.readPage table{border-collapse:collapse;line-height:1.4;font-size:14px}
+.readPage td,.readPage th{padding:8px 0;max-width:none;min-width:0;white-space:normal;position:static;background:transparent;cursor:auto;border-top:1px solid #dfe7e2;border-bottom:none;vertical-align:top}
+.readPage tr:nth-child(even),.readPage tbody tr:hover{background:transparent}
+.readPage .passGrid th{width:24%;min-width:100px;padding-right:15px;color:#476664;font-weight:600}
+.readBody{grid-template-columns:minmax(210px,22%) minmax(0,1fr);align-items:start}
+.contents{position:sticky;top:18px;display:grid;min-width:0;gap:3px;max-height:92vh;overflow:auto;align-content:start}
+.contents h3{margin:3px 0 10px 8px}
+.tocLink{display:flex;gap:14px;text-decoration:none;line-height:1.35;font-size:14px;color:#385153;border-radius:6px;padding:8px}
+.tocLink small{font:13px/1.5 Consolas,monospace;color:#148270}
+.tocLink:hover,.tocLink.chosen{background:#e9f2ec;color:#004e41}
+.docChapters{max-width:925px;min-width:0;display:grid;grid-template-columns:100%;gap:30px}
+.docSection{gap:14px;scroll-margin-top:24px}
+.docSection+.docSection{border-top:1px solid #dce5df;padding-top:30px}
+.docSection h2{font-size:clamp(23px,2vw,31px);line-height:1.12;color:#12383c;margin-top:-5px}
+.docSection p{font-size:17px;line-height:1.65;color:#30484c}
+.docSection strong{font-weight:650;color:#173c3d}
+.reader .docSection figure{margin:4px 0}
+.nextPage{display:flex;align-items:center;justify-content:space-between;background:#10383c;color:white;text-decoration:none;gap:16px;padding:22px 24px;border-radius:12px}
+.nextPage small{color:#b9ea8b;font-size:11px;display:block;margin-bottom:5px}
+.nextPage strong{font-size:19px}.nextPage span{font-size:28px;color:var(--lime)}
+.nextPage:hover{background:#04564e}
+#timeline{scroll-margin:20px}
+@media(min-width:1200px) and (max-width:1410px){.readNav a{padding:9px 9px;gap:5px}.readNav{gap:2px}}
+@media(max-width:1199px){.readNav a{padding:8px 10px}.readNav a:last-child[href="#timeline"]{margin-left:0}.readNav a:nth-child(4){margin-left:0;box-shadow:none}}
+@media(max-width:940px){.readCover{grid-template-columns:100%;gap:20px}.readCover h2{font-size:31px}.readBody{grid-template-columns:100%}.contents{position:static;grid-template-columns:1fr 1fr;overflow:visible;max-height:none;gap:2px 6px;border-bottom:1px solid var(--line);padding-bottom:18px}.contents h3{grid-column:1/-1}.tocLink{padding:4px 0;gap:7px}.contents h3{margin-left:0}}
+@media(max-width:650px){body[data-page=index] .intro{padding:14px 0}body[data-page=index] .intro h1{margin-top:4px}.readNav{padding:4px;gap:1px 3px;margin-bottom:11px}.readNav a{font-size:13px;padding:6px 8px;line-height:18px}.readNav small{display:none}.readCover,.readBody{padding:18px 16px}.readCover h2{font-size:26px}.readPage .passGrid th{width:29%;min-width:0;padding-right:7px}.readPage table{font-size:13px}.docSection p,.pitch{font-size:16px;line-height:1.55}.readFig figcaption,.tocLink{font-size:13px}.readFig .stamp{font-size:11px;padding:4px 6px}.reader .docSection figure{margin:0}.nextPage{padding:16px}.nextPage strong{font-size:16px}body[data-page=index] .intro #actions .btn,body[data-page=index] .intro #actions button{font-size:12px;padding:6px 10px}.readLabel{font-size:11px}.contents{grid-template-columns:100%}}
+@media print{body[data-page=index]{background:white;-webkit-print-color-adjust:exact}body[data-page=index] .intro{padding:0 0 10px}.readNav,.contents,.nextPage,body[data-page=index] #actions{display:none!important}.readPage{border:0}.readCover,.readBody,.docChapters{display:block;padding:0}.readCover{border:0}.readFig{break-inside:avoid}.readFig img{max-height:77mm;object-fit:contain}.readShot{background:none}.readFig figcaption,.readPage table{font-size:10pt}.readPage td,.readPage th{padding:4px 0}.docSection,.docSection+.docSection{margin:14pt 0 0;padding-top:12pt}.docSection h2,.readLabel{break-after:avoid;margin:3pt 0 6pt}.docSection h2{font-size:17pt}.docSection p,.pitch{font-size:11pt;line-height:1.46;margin-bottom:6pt;orphans:3;widows:3}.readCover h2{font-size:21pt}.readCover .readFig{margin-top:10pt}.readPage table{break-inside:avoid}}
+
+.tocLink small{flex:0 0 2ch;white-space:nowrap}.tocLink span{min-width:0}
+@media screen and (min-width:1200px){
+ .readNav{position:sticky;z-index:10;top:5px;box-shadow:0 4px 12px #163f3009}
+ .docSection{scroll-margin-top:68px}
+ .contents{top:79px;max-height:calc(100vh - 100px)}
+ #timeline{scroll-margin-top:72px}
+}
+@media screen and (max-width:940px){
+ body[data-chapter=concept] .readText{display:contents}
+ body[data-chapter=concept] .readCover{gap:0}
+ body[data-chapter=concept] .passGrid{grid-row:5;margin-top:18px}
+ body[data-chapter=concept] .readCover figure{grid-row:4}
+}
+.readCover.plain,.readBody.plain{grid-template-columns:100%}
+.reader .docSection .bar .sub{font-size:13px;color:#577474}
+.reader .docSection .bar a{font:13px Consolas,monospace}
+.reader .tocLink,.reader .nextPage{overflow-wrap:anywhere}
+.reader .topicPics a{max-width:100%}
+.reader .topicPics img{display:block;width:100%;max-height:240px;object-fit:contain;border-radius:8px}
+.reader .topicPics .sub{margin-top:5px}
+.reader .topicPage .panel{align-content:start}
+.reader .topicPage .meta{grid-template-columns:minmax(85px,1fr) minmax(0,2fr)}
+body[data-page=index] details .cards{margin-top:12px}
+@media print{
+ body[data-page=index] #content>:not(.reader){display:none!important}
+ .reader .stamp{font-size:9pt}
+ .reader .docSection{display:block}
+ .reader .docSection .bar,.reader .topicPics{display:flex!important}
+ .reader .docSection .bar .sub{font-size:9pt}
+ .reader .readShot img{max-height:77mm}
+}

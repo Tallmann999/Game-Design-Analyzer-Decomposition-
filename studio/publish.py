@@ -2,8 +2,9 @@ import json,re,shutil,base64,os,hashlib
 from pathlib import Path
 from .common import ROOT,load,save,inside,csvfile
 from .film import timeline
+from .reader import build_reader
 
-PAGES=[('index','Концепт и кадры'),('balance','Баланс и события'),('assets','3D, графика и UI'),('audio','Звуки')]
+PAGES=[('index','Концепт и хронология'),('balance','Баланс и события'),('assets','3D, графика и UI'),('audio','Звуки')]
 def checked(out,name):
     f=inside(out,name)
     if not f.is_file() or f.is_symlink():raise ValueError(f'Нет локального файла {name}')
@@ -100,6 +101,7 @@ def render(out):
                 a['preview']=side
                 budget-=p.stat().st_size
         (audio if a['kind']=='Звуки' else models).append(a)
+    reader=build_reader(d,review)
     for name,lst in [('assets',models),('audio',audio)]:
         csvfile(out/'tables'/(name+'.csv'),[{k:v for k,v in x.items()if k not in ('preview','sha','properties')} for x in lst])
     meta=[]
@@ -113,15 +115,15 @@ def render(out):
     save(out/'data/catalog.json',dict(assets=models,audio=audio))
     head={k:v for k,v in d.items() if k not in ('assets','tables','frames','screens','story')}
     head.update(counts=[len(d['frames']),len(d['tables']),len(models),len(audio)])
-    for fn in ['atlas.css','app.js','viewer.js','THREE-LICENSE.txt']:
+    for fn in ['atlas.css','app.js','reader.css','reader.js','viewer.js','THREE-LICENSE.txt']:
         shutil.copyfile(ROOT/'web'/fn,out/'web'/fn)
     html=(ROOT/'web/shell.html').read_text(encoding='utf8')
     pages=[''.join(f'<a href="{slug}.html"'+(' aria-current="page"' if i==j else '')+f'><b>0{j+1}</b>{label}</a>'for j,(slug,label) in enumerate(PAGES))for i in range(4)]
-    for i,((slug,title),payload) in enumerate(zip(PAGES,[dict(story=d['story'],frames=d['frames'],screens=d['screens']),dict(tables=d['tables']),dict(items=models),dict(items=audio)])):
+    for i,((slug,title),payload) in enumerate(zip(PAGES,[dict(story=d['story'],frames=d['frames'],screens=d['screens'],reader=reader),dict(tables=d['tables']),dict(items=models),dict(items=audio)])):
         page=html.replace('@@TITLE@@',title).replace('@@NAV@@',pages[i]).replace('@@ID@@',slug)
         (out/(slug+'.html')).write_text(page,encoding='utf8')
         script(out/'data'/(slug+'.js'),dict(**head,**payload))
-    save(out/'data/story.json',dict(**head,story=d['story'],frames=d['frames'],screens=d['screens']))
+    save(out/'data/story.json',dict(**head,story=d['story'],frames=d['frames'],screens=d['screens'],reader=reader))
     download_cache(out,d,meta)
     print('Готово:',out/'index.html')
     print('Кадры / таблицы / визуальные объекты / звук:',head['counts'])

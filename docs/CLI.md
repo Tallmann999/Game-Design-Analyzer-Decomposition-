@@ -51,6 +51,7 @@ $py = ".\.venv\Scripts\python.exe"
 
 ## Разработка
 
+- [Первые три вкладки, иллюстрации и темы игры](CDD.md)
 - [Схема review.json и дополнительные кадры](REVIEW.md)
 - [Компоненты, версии и лицензии](../SOURCES.md)
 - `python -X utf8 -m unittest discover -s tests -v` запускает локальные проверки.

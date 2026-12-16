@@ -93,27 +93,17 @@ function overview(){
   actions.append(dl('↓ Данные JSON','data/story.json'),btn('Печать / PDF',()=>print()))
   const stats=div('stats')
   ;['Кадры','Таблицы','Визуальные объекты','Звук'].forEach((name,i)=>{
-    const a=anchor(name,['#timeline','balance.html','assets.html','audio.html'][i],'stat panel')
+    const a=i===0&&!d.frames.length&&!d.screens.length?div('stat panel',name):
+      anchor(name,['#timeline','balance.html','assets.html','audio.html'][i],'stat panel')
     a.append(el('strong','',fmt(d.counts[i])));stats.append(a)
   })
+  openReader()
   main.append(stats)
-  const cards=div('cards'),more=div('cards')
-  for(const [i,s] of d.story.entries())(i<3?cards:more).append(panel(div('spread',el('h3','',s.title),label(s.source)),el('p','prose',s.text)))
-  if(!d.story.length)cards.append(panel(head('Что можно установить'),el('p','',d.frames.length?'Доступна хронология записи. Выводы о целях и правилах добавляются после просмотра кадров.':'Сводка построена по файлам. Для описания игрового цикла нужны подтверждённые наблюдения или описание проекта.')))
-  main.append(cards)
-  if(more.children.length){
-    const extra=el('details','',el('summary','','Подробнее об игре · '+more.children.length+' разделов'),more)
-    if(!d.frames.length)extra.open=true
-    main.append(extra)
+  if(d.story.length){
+    const cards=div('cards')
+    for(const s of d.story)cards.append(panel(div('spread',el('h3','',s.title),label(s.source)),el('p','prose',s.text)))
+    main.append(el('details','',el('summary','','Наблюдения и материалы источников · '+d.story.length),cards))
   }
-  const section=div('stack');section.id='timeline';main.append(section)
-  if(d.frames.length)timeline(section)
-  if(d.screens.length){
-    const screens=div('cards')
-    for(const s of d.screens)screens.append(panel(picture(s),dl('↓ '+s.name,s.file)))
-    section.append(screens)
-  }
-  if(!d.frames.length)section.append(sub('Видеозапись не приложена. Данные игры доступны в отдельных разделах.'))
   const sources=el('details','',el('summary','', 'Источники и приложения · '+(d.sources.length+d.links.length)))
   const list=div('column')
   for(const s of d.sources)list.append(meta({'Файл':s.name,'Тип':s.kind,'Длительность':s.duration,'Кадры':s.frames,'Файлы':s.files,'SHA-256':s.sha}))
@@ -137,7 +127,7 @@ function timeline(root){
     text.append(el('h3','',f.caption||'Без описания кадра'))
     text.append(meta({'Состояние':f.state,'Действие':f.action,'Результат':f.result,'Реплика':f.voice,'Изменение':f.change+' % пиксельной разницы'}))
     for(const e of f.evidence||[])if(e.kind!=='screen')text.append(sub(e.kind+' · '+e.statement))
-    text.append(bar(dl('↓ Кадр',f.file,f.id+'.png'),anchor('В полном размере ↗',f.file)))
+    text.append(bar(dl('↓ Кадр',f.file,f.file.split('/').pop()),anchor('В полном размере ↗',f.file)))
     target.replaceChildren(div('panel viewer',picture(f),text))
     counter.textContent=fmt(i+1)+' / '+fmt(frames.length)
     strip.replaceChildren()
@@ -163,12 +153,13 @@ function timeline(root){
   show(location.hash.slice(1))
   if(location.hash.startsWith('#F'))root.scrollIntoView()
   addEventListener('hashchange',jump)
-  addEventListener('keydown',e=>{if(e.target.tagName.match(/INPUT|SELECT/))return
+  addEventListener('keydown',e=>{if(root.hidden||e.target.tagName.match(/INPUT|SELECT/))return
     if(e.key==='ArrowRight')move(index+1)
     if(e.key==='ArrowLeft')move(index-1)
   })
   addEventListener('beforeprint',()=>{
     toPrint.replaceChildren()
+    if(root.hidden)return
     for(const f of frames.filter(x=>x.key)){
       const img=image(f.file,f.id);img.loading='eager'
       toPrint.append(el('figure','',img,el('figcaption','',[f.time,f.caption,f.action,f.result,f.reason].filter(Boolean).join(' · '))))
@@ -180,7 +171,7 @@ function balance(){
   if(!d.tables.length){main.append(panel(head('Пока нет таблиц'),sub('Добавьте игровые параметры или наблюдения в review.json.')));return}
   let idx=0,p=0,sort='',dir=1,filtered=[]
   const n=80,box=div('column'),q=search('Поиск по строкам',reset)
-  const choose=menu('Таблица',d.tables.map((t,i)=>[i,t.title+' · '+fmt(t.rows.length)]),()=>{idx=+choose.value;sort='';q.value='';reset()})
+  const choose=menu('Таблица',d.tables.map((t,i)=>[i,t.title+' · '+fmt(t.rows.length)]),()=>{location.hash='table-'+(+choose.value+1)})
   function reset(){p=0;update()}
   function update(){
     const t=d.tables[idx],terms=q.value
@@ -198,7 +189,15 @@ function balance(){
     const nav=pager(filtered.length,p,n,i=>{p=i;update()})
     box.replaceChildren(div('spread',bar(head(t.title),label(t.source)),bar(dl('↓ CSV',t.file,t.title+'.csv','primary'),dl('↓ JSON',t.json,t.title+'.json'),btn('↓ Выборка CSV',()=>csv(filtered,t.title)))),nav,div('scroll',table))
   }
-  main.append(bar(choose,q),panel(box));update()
+  function selectTable(){
+    const match=/^#table-([0-9]+)$/.exec(location.hash)
+    idx=match&&d.tables[Number(match[1])-1]?Number(match[1])-1:0
+    choose.value=String(idx)
+    sort='';q.value='';reset()
+  }
+  main.append(bar(choose,q),panel(box))
+  addEventListener('hashchange',selectTable)
+  selectTable()
 }
 
 function catalog(audio){
