@@ -8,6 +8,7 @@ import sys
 from check_design import check
 from studio.common import ROOT, inside, load
 from studio.design import require
+from studio.recheck import add_checks
 
 
 def encode(data):
@@ -53,9 +54,13 @@ def build(root, bundle, dest):
             if p: picture(p)
     for n in db['design']['nodes']:
         for p in n.get('pics', []): picture(p)
+    add_checks(db, package.get('checks'))
     groups = set()
     for group in db['studies']:
         for row in group['entries']:
+            if 'motion' in row:
+                key = row['motion']['file']
+                require(key in files and files[key][0].startswith('video/'), 'Нет видеоповтора '+key)
             for target, index in row.get('targets', []):
                 require(any(t['id']==target and 0<=index<len(t['entries']) for t in db['studies']), 'Нет раздела или примера ' + target)
             for code in row.get('episodes', []):

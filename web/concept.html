@@ -242,6 +242,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #ee9e29;outline-offset:3p
 .sceneFig .prose{font-size:14px;color:var(--muted)}
 .reader .column{min-width:0}.reader .rowsList{position:relative}
 @media(max-width:940px){.reader .rowsList{max-height:145px}.reader .selectPanel{padding:10px}.reader .browserGrid{gap:10px}.reader .sceneShot .hot span{font-size:10px;line-height:14px;width:14px}}
+button[data-compare][aria-pressed=true]{background:var(--sea,#006a61);color:white;box-shadow:0 0 0 2px #c8f385}
 </style></head>
 <body data-page="index">
 <header><div class="wrap"><a class="brand" href="index.html"><i>▤</i> Game Decomposition Studio</a><nav><a href="index.html" aria-current="page"><b>01</b>Концепт и хронология</a><a href="balance.html"><b>02</b>Баланс и события</a><a href="assets.html"><b>03</b>3D, графика и UI</a><a href="audio.html"><b>04</b>Звуки</a></nav></div></header>
@@ -295,7 +296,7 @@ const sectionLink=(g,i)=>'study-'+g.id+'-'+(i+1)
 const mapLink=k=>'study-map-'+(db.design.nodes.findIndex(n=>n.id===k)+1)
 function linksFor(id,skip){
  let links=[]
- for(let g of collection)if(g!==skip)g.entries.forEach((v,i)=>{if(v.node===id)links.push(link(g.title+' · '+v.title,sectionLink(g,i)))})
+ for(let g of collection)if(g!==skip)g.entries.forEach((v,i)=>{if(v.related===id||v.node===id)links.push(link(g.title+' · '+v.title,sectionLink(g,i)))})
  return links
 }
 function explore(root,g,idx){
@@ -360,6 +361,28 @@ function explore(root,g,idx){
  right.append(para(x.text))
  for(const p of x.pics.slice(x.markers?.length?1:0))pics.append(picture(p)[1])
  if(pics.children.length)right.append(pics)
+ if(x.related){
+   right.append(field('Граница вывода',x.limit))
+   const next=unitMap.get(x.related)
+   right.append(bar(link('Связь · '+next.title,mapLink(x.related)),link('Первый узел · '+unitMap.get(x.node).title,mapLink(x.node))))
+   const flip=div('panel column'),box=div('sceneShot'),cap=para(''),chooser=bar(),tabs=[]
+   const show=n=>{
+    const f=x.pics[n],shot=img(f.img,f.caption);shot.loading='eager'
+    box.replaceChildren(shot);cap.textContent=f.t+' · '+f.caption
+    tabs.forEach((v,j)=>v.setAttribute('aria-pressed',String(n===j)))
+   }
+   x.pics.forEach((f,j)=>{const a=button((j+1)+' · '+f.t,()=>show(j));a.dataset.compare=j;tabs.push(a);chooser.append(a)})
+   if(x.motion){
+    const movie=node('video','sampleVid')
+    movie.controls=true;movie.playsInline=true;movie.muted=true;movie.preload='metadata';movie.src=res(x.motion.file)
+    movie.style.cssText='max-width:100%;width:100%;height:auto'
+    const play=rate=>{stop(right);movie.playbackRate=rate;movie.play().catch(()=>{})}
+    const run=button('▶ Повтор',()=>play(1)),slow=button('▶ 0,5×',()=>play(.5))
+    slow.dataset.slow='yes'
+    flip.append(bar(sm(x.motion.label+' · видео без звука'),run,slow),movie)
+   }
+   show(0);flip.append(sm('Сравнить в одном окне'),chooser,box,cap);right.append(flip)
+ }
  if(x.source)right.append(sm(x.source))
  if(x.targets?.length){
   right.append(node('h3','','Что объясняет эпизод'))
