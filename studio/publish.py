@@ -3,6 +3,7 @@ from pathlib import Path
 from .common import ROOT,load,save,inside,csvfile
 from .film import timeline
 from .reader import build_reader
+from .design import compile_design
 
 PAGES=[('index','Концепт и хронология'),('balance','Баланс и события'),('assets','3D, графика и UI'),('audio','Звуки')]
 def checked(out,name):
@@ -81,6 +82,7 @@ def render(out):
         target.mkdir(exist_ok=True)
     if (out/'video/manifest.json').exists():timeline(d,out/'video')
     review=load(out/'review.json',{})
+    review=compile_design(review,{f['id'] for f in d['frames']})
     add_review(d,review,out)
     if review.get('title'):d['title']=review['title']
     if not (out/'review.json').exists():

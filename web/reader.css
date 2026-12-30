@@ -85,3 +85,5 @@ body[data-page=index] details .cards{margin-top:12px}
  .reader .docSection .bar .sub{font-size:9pt}
  .reader .readShot img{max-height:77mm}
 }
+
+.reader [id^="node-"]:target{outline:3px solid var(--sea,#006a61);outline-offset:-3px}

@@ -3,6 +3,7 @@
 // Uses only the validated report payload. All author and game text goes through DOM text nodes.
 function openReader(){
   const {concept,core,meta,topics}=d.reader
+  const nodeLink=k=>'#node-'+encodeURIComponent(k)
   const frames=new Map(d.frames.map(f=>[f.id,f]))
   const pages=new Map([['concept',concept],['core',core],['meta',meta]])
   topics.forEach((topic,i)=>pages.set('topic-'+(i+1),topic))
@@ -68,6 +69,8 @@ function openReader(){
         part.append(p)
         const source=bar(sub(block.source))
         if(block.frame)source.append(frameLink(block.frame))
+        if(block.node)source.append(anchor('Узел ' + block.node,nodeLink(block.node),'btn'))
+        if(block.ref)source.append(sub('Карточка ' + block.ref))
         part.append(source)
       }
       if(!c.blocks.length){
@@ -98,12 +101,15 @@ function openReader(){
     if(t.count>t.rows.length)gallery.append(sub('Первые '+t.rows.length+' из '+fmt(t.count)+' записей. Все строки и поиск доступны в таблице.'))
     for(const row of t.rows){
       const card=panel()
+      if(t.title==='Карта игровых решений')card.id=nodeLink(row.ID).slice(1)
       const fields=div('meta')
       const pics=div('bar topicPics')
       for(const [name,v] of Object.entries(row)){
         if(str(v)==='')continue
         const frame=frames.get(v),pic=typeof v==='string'&&Object.hasOwn(t.images,v)?t.images[v]:null
-        if(frame||pic){
+        if(['Связи систем','Шаги и последствия'].includes(t.title)&&['Откуда','Куда','Узел'].includes(name)){
+          fields.append(el('b','',name),anchor(str(v),nodeLink(v)))
+        }else if(frame||pic){
           const href=frame?'#'+v:pic.asset?'assets.html#'+pic.asset:pic.file
           const a=anchor('',href)
           a.append(image((frame||pic).file,(frame||pic).caption||name),sub(name+' · '+(frame?.time||v)))
@@ -120,7 +126,8 @@ function openReader(){
     const raw=location.hash.slice(1)
     const part=/^(concept|core|meta)-[0-9]+$/.exec(raw)
     const frame=frames.has(raw)
-    const key=frame?'timeline':part?part[1]:pages.has(raw)?raw:'concept'
+    const node=raw.startsWith('node-')&&topics[0]?.title==='Карта игровых решений'
+    const key=node?'topic-1':frame?'timeline':part?part[1]:pages.has(raw)?raw:'concept'
     const changing=key!==active
     if(changing){
       active=key
@@ -145,9 +152,9 @@ function openReader(){
         timeBuilt=true
       }
     }
-    const aim=part&&document.getElementById(raw)
+    const aim=(part||node)&&document.getElementById(raw)
     for(const a of doc.querySelectorAll('.tocLink'))a.classList.toggle('chosen',a.hash===location.hash)
-    if(aim)aim.scrollIntoView({block:'start'})
+    if(aim)aim.scrollIntoView({block:node?'center':'start'})
     else if(frame&&changing)time.scrollIntoView({block:'start'})
     else if(!frame&&(!first||!raw))window.scrollTo(0,0)
     const button=buttons.get(key)

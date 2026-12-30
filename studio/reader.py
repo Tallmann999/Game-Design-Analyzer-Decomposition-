@@ -125,7 +125,8 @@ def topics(d, review, frames, refs):
                 x['title'] == title for x in result):
             raise ValueError('Нужно уникальное название тематической вкладки: ' + title)
         # Keep big registries on the balance page. The preview is bounded.
-        preview = table['rows'][:24]
+        is_map = bool(review.get('design')) and name == 'Карта игровых решений'
+        preview = table['rows'] if is_map else table['rows'][:24]
         images = {v: refs[v] for row in preview for v in row.values()
                   if isinstance(v, str) and v in refs and v not in frames}
         result.append(dict(title=title, table=index, count=len(table['rows']),
@@ -138,10 +139,11 @@ def build_reader(d, review):
     """Keep author input in review.json and regenerate derived links on every render."""
     frames = {f['id'] for f in d['frames']}
     refs, fallback = illustrations(d)
+    mapped = bool(review.get('design'))
     old = {key: [s for s in d['story'] if s['title'] in names] for key, names in LEGACY.items()}
 
     def blocks(value, key):
-        selected = array(value, key) or old[key]
+        selected = array(value, key) or ([] if mapped else old[key])
         rows = []
         for v in selected:
             row = obj(v, key)
@@ -153,6 +155,10 @@ def build_reader(d, review):
                 raise ValueError(f'{key} требует text и source')
             if fields['frame'] and fields['frame'] not in frames:
                 raise ValueError('Не найден кадр ' + fields['frame'])
+            if mapped and key in ('core', 'meta'):
+                fields['node'] = row['node']
+                if row.get('ref'):
+                    fields['ref'] = row['ref']
             rows.append(fields)
         return rows
 
@@ -192,7 +198,7 @@ def build_reader(d, review):
             lines = [line.strip() for line in step['text'].splitlines() if line.strip()]
             if len(lines) > 1 and step['title'] in ('Основной цикл', 'Метаигра'):
                 steps = [dict(step, title='', text=line) for line in lines]
-        if key == 'core' and not steps:
+        if key == 'core' and not steps and not mapped:
             steps = [dict(title=f.get('state') or f['time'], text=' → '.join(filter(None,
                      [f.get('action'), f.get('result')])), source=f['time'], frame=f['id'])
                      for f in d['frames'] if f.get('action') and f.get('result')][:8]
